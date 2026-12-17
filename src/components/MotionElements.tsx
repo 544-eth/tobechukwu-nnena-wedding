@@ -59,12 +59,10 @@ export function HeroReveal({
           }}
           transition={{ duration: 1.25, delay: 0.15, ease: LUXURY_EASE }}
           style={{ transformOrigin: "center top" }}
-          className="mt-5 font-editorial text-4xl font-normal tracking-[0.06em] text-wine-800 sm:mt-6 sm:text-6xl md:text-7xl lg:text-[76px] lg:leading-[1.05]"
+          className="mt-5 flex max-w-full flex-wrap items-center justify-center gap-x-2 font-editorial text-[clamp(1.35rem,5.8vw,4.75rem)] font-normal leading-[1.12] tracking-[0.04em] text-wine-800 sm:mt-6 sm:gap-x-3 sm:tracking-[0.06em]"
         >
           <span>{groomName.toUpperCase()}</span>
-          <span className="mx-2 font-serif font-light text-wine-600/80 sm:mx-3">
-            +
-          </span>
+          <span className="font-serif font-light text-wine-600/80">+</span>
           <span>{brideName.toUpperCase()}</span>
         </motion.h1>
 
