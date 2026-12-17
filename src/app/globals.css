@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #faf7f2;
+    color: #5c1227;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle fine-art linen paper grain matching the editorial template */
+.paper-texture {
+  background-color: #faf7f2;
+  background-image: radial-gradient(
+      rgba(92, 18, 39, 0.03) 1px,
+      transparent 0
+    ),
+    radial-gradient(rgba(92, 18, 39, 0.02) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.paper-card {
+  background: linear-gradient(180deg, #fdfcfa 0%, #f8f3ec 100%);
+  border: 1px solid rgba(92, 18, 39, 0.14);
+}
