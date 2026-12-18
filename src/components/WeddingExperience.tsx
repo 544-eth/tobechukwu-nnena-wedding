@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Calendar, Clock, MapPin, Shirt } from "lucide-react";
+import { Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import EntryCover from "@/components/EntryCover";
 import ScratchDateCard from "@/components/ScratchDateCard";
 import AirMailLetters from "@/components/AirMailLetters";
+import CountdownDials from "@/components/CountdownDials";
+import VenueDetailsSection from "@/components/VenueDetailsSection";
+import ColoursOfTheDay from "@/components/ColoursOfTheDay";
 import RsvpSection from "@/components/RsvpSection";
 import FloatingControls, {
   useAmbientWeddingAudio,
@@ -39,7 +42,6 @@ export default function WeddingExperience() {
           id="home"
           className="relative flex min-h-[88vh] items-center justify-center overflow-hidden px-4 py-16 text-center sm:min-h-[92vh]"
         >
-          {/* Background couple photo with moody royal wine vignette */}
           <img
             src={WEDDING_CONFIG.heroImage}
             alt={`${WEDDING_CONFIG.groomName} and ${WEDDING_CONFIG.brideName}`}
@@ -47,7 +49,6 @@ export default function WeddingExperience() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-wine-950/75 via-wine-950/55 to-wine-950" />
 
-          {/* Corner Frame Brackets matching the luxury invitation */}
           <div className="relative z-10 mx-auto w-full max-w-2xl px-6 py-12 sm:px-12 sm:py-16">
             <span className="pointer-events-none absolute left-0 top-0 h-8 w-8 border-l border-t border-gold-400/55" />
             <span className="pointer-events-none absolute right-0 top-0 h-8 w-8 border-r border-t border-gold-400/55" />
@@ -58,7 +59,6 @@ export default function WeddingExperience() {
               {WEDDING_CONFIG.tagline}
             </p>
 
-            {/* Unfolding Couple Name */}
             <div className="mt-6">
               <UnfoldingNames
                 groomName={WEDDING_CONFIG.groomName}
@@ -71,7 +71,6 @@ export default function WeddingExperience() {
               invite you to the celebration of their marriage
             </p>
 
-            {/* Delicate wavy divider */}
             <div className="mx-auto my-6 flex items-center justify-center gap-3">
               <span className="h-px w-12 bg-gradient-to-r from-transparent to-gold-400/60" />
               <span className="h-1.5 w-1.5 rotate-45 bg-roseaccent" />
@@ -127,7 +126,6 @@ export default function WeddingExperience() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.12} className="mt-10">
-              {/* Double Gold Picture Frame */}
               <div className="mx-auto max-w-xl rounded-sm border-[3px] border-gold-400/85 bg-wine-950 p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:p-3.5">
                 <div className="overflow-hidden border border-gold-300/40">
                   <img
@@ -138,7 +136,6 @@ export default function WeddingExperience() {
                 </div>
               </div>
 
-              {/* Museum Brass Plaque */}
               <div className="mx-auto mt-5 max-w-md border border-gold-400/35 bg-wine-900/75 px-6 py-4 text-center backdrop-blur-sm">
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-300">
                   {WEDDING_CONFIG.courtPortrait.plaqueTitle}
@@ -186,7 +183,6 @@ export default function WeddingExperience() {
                 </div>
               </div>
 
-              {/* Divider */}
               <div className="mx-auto my-8 flex items-center justify-center gap-3">
                 <span className="h-px w-16 bg-gold-400/35" />
                 <span className="h-1.5 w-1.5 rotate-45 bg-roseaccent" />
@@ -203,87 +199,69 @@ export default function WeddingExperience() {
           </div>
         </section>
 
-        {/* 5. LETTERS FROM THE COUPLE — PAR AVION AIR MAIL */}
+        {/* 5. LETTERS FROM THE COUPLE — STACKED PAR AVION AIR MAIL */}
         <section
           id="letters"
           className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-28"
         >
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <AirMailLetters />
+          </div>
+        </section>
+
+        {/* 6. LIVE CIRCULAR DIAL COUNTDOWN */}
+        <section
+          id="countdown"
+          className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-28"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <ScrollReveal>
-              <AirMailLetters />
+              <CountdownDials />
             </ScrollReveal>
           </div>
         </section>
 
-        {/* 6. WEDDING DETAILS & VERTICAL TIMELINE */}
+        {/* 7. WHERE & WHEN — THE DETAILS WITH MAPS & CALENDAR */}
         <section
           id="details"
           className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-28"
         >
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <ScrollReveal>
+              <VenueDetailsSection />
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* 8. COLOURS OF THE DAY — HANGING FABRIC SWATCHES */}
+        <section
+          id="colours"
+          className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-24"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <ScrollReveal>
+              <ColoursOfTheDay />
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* 9. ORDER OF THE DAY — VERTICAL GLOWING TIMELINE */}
+        <section
+          id="schedule"
+          className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-28"
+        >
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <ScrollReveal className="text-center">
               <p className="font-sans text-[11px] font-medium uppercase tracking-[0.36em] text-gold-300/85">
-                THE CELEBRATION
-              </p>
-              <h2 className="mt-2 font-editorial text-4xl tracking-[0.06em] text-ivory-50 sm:text-5xl">
                 ORDER OF THE DAY
-              </h2>
-              <p className="mt-2 font-serif text-lg italic text-ivory-200/75">
-                {WEDDING_CONFIG.fullDate} &middot; {WEDDING_CONFIG.location}
               </p>
+              <h2 className="mt-2 font-editorial text-4xl tracking-[0.04em] text-ivory-50 sm:text-5xl">
+                The Schedule
+              </h2>
             </ScrollReveal>
 
-            {/* Key Venue & Dress Code Cards */}
-            <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-              <ScrollReveal delay={0}>
-                <div className="luxury-card h-full rounded-2xl p-6 text-center">
-                  <Calendar className="mx-auto h-5 w-5 text-gold-300" />
-                  <h3 className="mt-3 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-gold-300">
-                    Church Ceremony
-                  </h3>
-                  <p className="mt-2 font-editorial text-xl text-ivory-50">
-                    {WEDDING_CONFIG.churchName}
-                  </p>
-                  <p className="mt-1 font-serif text-sm italic text-ivory-200/70">
-                    11:00 AM Prompt
-                  </p>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.1}>
-                <div className="luxury-card h-full rounded-2xl p-6 text-center">
-                  <MapPin className="mx-auto h-5 w-5 text-gold-300" />
-                  <h3 className="mt-3 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-gold-300">
-                    Reception Venue
-                  </h3>
-                  <p className="mt-2 font-editorial text-xl text-ivory-50">
-                    {WEDDING_CONFIG.venueName}
-                  </p>
-                  <p className="mt-1 font-serif text-sm italic text-ivory-200/70">
-                    {WEDDING_CONFIG.venueAddress}
-                  </p>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.2}>
-                <div className="luxury-card h-full rounded-2xl p-6 text-center">
-                  <Shirt className="mx-auto h-5 w-5 text-gold-300" />
-                  <h3 className="mt-3 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-gold-300">
-                    Dress Code
-                  </h3>
-                  <p className="mt-2 font-editorial text-xl text-ivory-50">
-                    {WEDDING_CONFIG.dressCode}
-                  </p>
-                  <p className="mt-1 font-serif text-sm italic text-ivory-200/70">
-                    QR pass required for venue entry
-                  </p>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Vertical Glowing Timeline matching screenshot #14 */}
             <div className="mx-auto mt-14 max-w-xl">
-              <div className="relative space-y-8 border-l border-gold-400/25 pl-7 sm:pl-9">
+              <div className="relative space-y-9 border-l border-gold-400/25 pl-7 sm:pl-9">
                 {WEDDING_CONFIG.schedule.map((item, idx) => (
                   <ScrollReveal key={item.title} delay={idx * 0.08}>
                     <div className="relative">
@@ -308,7 +286,7 @@ export default function WeddingExperience() {
           </div>
         </section>
 
-        {/* 7. WEDDING PARTY */}
+        {/* 10. WEDDING PARTY */}
         <section
           id="wedding-party"
           className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-24"
@@ -351,7 +329,7 @@ export default function WeddingExperience() {
           </div>
         </section>
 
-        {/* 8. ACCOMMODATIONS */}
+        {/* 11. ACCOMMODATIONS */}
         <section
           id="accommodations"
           className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-24"
@@ -386,7 +364,7 @@ export default function WeddingExperience() {
           </div>
         </section>
 
-        {/* 9. KINDLY RESPOND — RSVP & QR PASS */}
+        {/* 12. KINDLY RESPOND — RSVP & QR PASS */}
         <ScrollReveal>
           <RsvpSection />
         </ScrollReveal>
