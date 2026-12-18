@@ -147,8 +147,8 @@ export default function WeddingExperience() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.12} className="mt-10">
-              <div className="mx-auto max-w-xl rounded-sm border-[3px] border-gold-400/85 bg-wine-950 p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:p-3.5">
-                <div className="relative overflow-hidden border border-gold-300/40 bg-black">
+              <div className="mx-auto max-w-3xl rounded-sm border-[3px] border-gold-400/85 bg-wine-950 p-2 shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:p-3">
+                <div className="relative aspect-video w-full overflow-hidden border border-gold-300/40 bg-black">
                   <video
                     ref={portraitVideoRef}
                     src="/videos/royal-portrait.mp4"
@@ -158,7 +158,7 @@ export default function WeddingExperience() {
                     muted={videoMuted}
                     playsInline
                     preload="metadata"
-                    className="h-[440px] w-full object-cover sm:h-[560px]"
+                    className="h-full w-full object-cover"
                   />
                   <button
                     type="button"
