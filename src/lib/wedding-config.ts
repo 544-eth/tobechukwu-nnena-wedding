@@ -30,7 +30,8 @@ export const WEDDING_CONFIG = {
     groomFamily: "Elioku Augustine Tobechukwu",
     groomOrigin: "Umuoba-Anam, Otuocha, Anambra-East LGA, Anambra State",
     brideFamily: "Obasi Nnena Esther",
-    brideOrigin: "Ideato-North LGA, Arondizuogu Town, Ikpaeze-uno Village",
+    brideOrigin:
+      "Ideato-North LGA, Arondizuogu Town, Ikpaeze-uno Village, Imo State",
     invitationLine:
       "request the honour of your presence as Tobechukwu and Nnena are joined in holy matrimony.",
     closingLine:
