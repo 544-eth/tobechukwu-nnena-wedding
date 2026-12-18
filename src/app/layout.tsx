@@ -49,7 +49,7 @@ export default function RootLayout({
       lang="en"
       className={`${bodoni.variable} ${cormorant.variable} ${pinyon.variable} ${montserrat.variable} scroll-smooth`}
     >
-      <body className="bg-ivory-100 text-wine-800 antialiased selection:bg-wine-200 selection:text-wine-900">
+      <body className="bg-wine-950 text-ivory-100 antialiased selection:bg-gold-400/30 selection:text-gold-100">
         {children}
       </body>
     </html>

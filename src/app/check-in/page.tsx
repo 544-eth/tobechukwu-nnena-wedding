@@ -106,7 +106,6 @@ export default function CheckInScannerPage() {
       streamRef.current = stream;
       setCameraActive(true);
 
-      // Wait briefly for video element to mount
       requestAnimationFrame(async () => {
         if (!videoRef.current) return;
         videoRef.current.srcObject = stream;
@@ -114,7 +113,7 @@ export default function CheckInScannerPage() {
 
         if (!window.BarcodeDetector) {
           setCameraError(
-            "Live QR detection isn't supported in this browser engine—you can scan with your phone's native camera app (which opens the pass link) or type the code below."
+            "Live QR detection isn't supported in this browser engine—scan with your phone's native camera app (which opens the pass link) or type the code below."
           );
           return;
         }
@@ -135,7 +134,7 @@ export default function CheckInScannerPage() {
               }
             }
           } catch {
-            // ignore transient frame read errors
+            // ignore transient frame errors
           }
           rafRef.current = requestAnimationFrame(tick);
         };
@@ -158,29 +157,27 @@ export default function CheckInScannerPage() {
   }
 
   return (
-    <div className="paper-texture min-h-screen text-wine-800">
+    <div className="royal-wine-bg min-h-screen text-ivory-100">
       <Navbar />
 
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="text-center">
-          <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-wine-700/75">
+          <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-gold-300/85">
             Venue Entrance Verification
           </p>
-          <h1 className="mt-2 font-editorial text-4xl tracking-[0.06em] text-wine-800 sm:text-5xl">
+          <h1 className="mt-2 font-editorial text-4xl tracking-[0.06em] text-ivory-50 sm:text-5xl">
             QR CHECK-IN SCANNER
           </h1>
-          <p className="mx-auto mt-3 max-w-lg font-serif text-lg italic text-wine-800/80">
+          <p className="mx-auto mt-3 max-w-lg font-serif text-lg italic text-ivory-200/75">
             Scan a guest&apos;s QR wedding pass or enter their invite code to
-            verify and add them to the confirmed attendee list.
+            verify and confirm them onto the attendee list.
           </p>
         </div>
 
-        {/* Camera & Manual Scanner Card */}
-        <div className="paper-card mt-10 rounded-3xl p-6 shadow-sm sm:p-8">
-          {/* Camera Control */}
+        <div className="luxury-card mt-10 rounded-3xl p-6 shadow-2xl sm:p-8">
           <div className="flex flex-col items-center">
             {cameraActive ? (
-              <div className="w-full max-w-md overflow-hidden rounded-2xl border-2 border-wine-800/30 bg-black">
+              <div className="w-full max-w-md overflow-hidden rounded-2xl border-2 border-gold-400/40 bg-black">
                 <video
                   ref={videoRef}
                   playsInline
@@ -189,9 +186,9 @@ export default function CheckInScannerPage() {
                 />
               </div>
             ) : (
-              <div className="flex h-52 w-full max-w-md flex-col items-center justify-center rounded-2xl border border-dashed border-wine-800/25 bg-ivory-50/80 p-6 text-center">
-                <QrCode className="h-12 w-12 text-wine-700/60" />
-                <p className="mt-3 font-serif text-base italic text-wine-800/80">
+              <div className="flex h-52 w-full max-w-md flex-col items-center justify-center rounded-2xl border border-dashed border-gold-400/30 bg-wine-950/70 p-6 text-center">
+                <QrCode className="h-12 w-12 text-gold-300/75" />
+                <p className="mt-3 font-serif text-base italic text-ivory-200/75">
                   Use your device camera to scan guest QR codes at the entrance.
                 </p>
               </div>
@@ -202,7 +199,7 @@ export default function CheckInScannerPage() {
                 <button
                   type="button"
                   onClick={startCamera}
-                  className="inline-flex items-center gap-2 rounded-full bg-wine-800 px-6 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-ivory-50 transition-colors hover:bg-wine-700"
+                  className="gold-shimmer inline-flex items-center gap-2 rounded-full px-6 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-wine-950 transition-opacity hover:opacity-90"
                 >
                   <Camera className="h-4 w-4" />
                   <span>Start Camera Scanner</span>
@@ -211,7 +208,7 @@ export default function CheckInScannerPage() {
                 <button
                   type="button"
                   onClick={stopCamera}
-                  className="inline-flex items-center gap-2 rounded-full border border-wine-800/30 px-6 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-wine-800 transition-colors hover:bg-wine-50"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold-400/35 px-6 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-gold-200 hover:bg-gold-400/15"
                 >
                   <CameraOff className="h-4 w-4" />
                   <span>Stop Camera</span>
@@ -220,22 +217,20 @@ export default function CheckInScannerPage() {
             </div>
 
             {cameraError && (
-              <p className="mt-3 max-w-md text-center font-sans text-xs text-amber-800">
+              <p className="mt-3 max-w-md text-center font-sans text-xs text-amber-300">
                 {cameraError}
               </p>
             )}
           </div>
 
-          {/* Divider */}
           <div className="my-7 flex items-center gap-4">
-            <div className="h-px flex-1 bg-wine-800/15" />
-            <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-wine-700/60">
+            <div className="h-px flex-1 bg-gold-400/20" />
+            <span className="font-sans text-[10px] uppercase tracking-[0.24em] text-gold-300/70">
               Or Enter Invite Code
             </span>
-            <div className="h-px flex-1 bg-wine-800/15" />
+            <div className="h-px flex-1 bg-gold-400/20" />
           </div>
 
-          {/* Manual Input */}
           <form
             onSubmit={handleManualSubmit}
             className="flex flex-col gap-3 sm:flex-row"
@@ -245,27 +240,26 @@ export default function CheckInScannerPage() {
               value={manualCode}
               onChange={(e) => setManualCode(e.target.value)}
               placeholder="e.g. TN-A1B2-C3D4 or paste QR pass link"
-              className="flex-1 rounded-full border border-wine-800/20 bg-white px-5 py-3 font-mono text-sm text-wine-900 placeholder:font-sans placeholder:text-wine-800/35 focus:border-wine-700 focus:outline-none focus:ring-2 focus:ring-wine-800/15"
+              className="flex-1 rounded-full border border-gold-400/25 bg-wine-950/80 px-5 py-3 font-mono text-sm text-ivory-50 placeholder:font-sans placeholder:text-ivory-200/35 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
             />
             <button
               type="submit"
               disabled={scanning || !manualCode.trim()}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-wine-800 px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-ivory-50 transition-colors hover:bg-wine-700 disabled:opacity-50"
+              className="gold-shimmer inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-wine-950 transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               <Search className="h-4 w-4" />
               <span>{scanning ? "Checking..." : "Verify & Check In"}</span>
             </button>
           </form>
 
-          {/* Live Verification Banner */}
           {result && (
             <div
               className={`mt-6 rounded-2xl border p-5 ${
                 result.valid && !result.alreadyCheckedIn
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-950"
+                  ? "border-emerald-400/40 bg-emerald-950/70 text-emerald-100"
                   : result.valid && result.alreadyCheckedIn
-                  ? "border-amber-200 bg-amber-50 text-amber-950"
-                  : "border-red-200 bg-red-50 text-red-950"
+                  ? "border-amber-400/40 bg-amber-950/70 text-amber-100"
+                  : "border-red-400/40 bg-red-950/70 text-red-100"
               }`}
             >
               <div className="flex items-start gap-3">
@@ -308,28 +302,27 @@ export default function CheckInScannerPage() {
           )}
         </div>
 
-        {/* Recent Scans */}
         {recentScans.length > 0 && (
           <div className="mt-8">
-            <h2 className="font-editorial text-xl tracking-wide text-wine-800">
+            <h2 className="font-editorial text-xl tracking-wide text-ivory-50">
               Recent Verifications
             </h2>
             <div className="mt-3 space-y-2.5">
               {recentScans.map((item, idx) => (
                 <div
                   key={`${item.guest?.id}-${idx}`}
-                  className="paper-card flex items-center justify-between rounded-xl px-4 py-3"
+                  className="luxury-card flex items-center justify-between rounded-xl px-4 py-3"
                 >
                   <div>
-                    <p className="font-serif text-lg font-medium text-wine-900">
+                    <p className="font-serif text-lg font-medium text-ivory-50">
                       {item.guest?.fullName}
                     </p>
-                    <p className="font-mono text-xs text-wine-700/75">
+                    <p className="font-mono text-xs text-gold-300/80">
                       {item.guest?.inviteCode} &middot; {item.guest?.guestsCount}{" "}
                       {item.guest?.guestsCount === 1 ? "guest" : "guests"}
                     </p>
                   </div>
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
+                  <span className="rounded-full border border-emerald-400/35 bg-emerald-950/70 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
                     Confirmed
                   </span>
                 </div>
@@ -341,7 +334,7 @@ export default function CheckInScannerPage() {
         <div className="mt-8 text-center">
           <Link
             href="/admin"
-            className="font-serif text-base italic text-wine-700 underline underline-offset-4 hover:text-wine-900"
+            className="font-serif text-base italic text-gold-300 underline underline-offset-4 hover:text-gold-200"
           >
             View full attendee list in Host Dashboard &rarr;
           </Link>

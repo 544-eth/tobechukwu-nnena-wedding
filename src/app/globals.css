@@ -4,28 +4,69 @@
 
 @layer base {
   html {
-    background-color: #faf7f2;
-    color: #5c1227;
+    background-color: #17040b;
+    color: #faf5ee;
   }
 
   body {
     overflow-x: hidden;
+    background-color: #17040b;
   }
 }
 
-/* Subtle fine-art linen paper grain matching the editorial template */
-.paper-texture {
-  background-color: #faf7f2;
-  background-image: radial-gradient(
-      rgba(92, 18, 39, 0.03) 1px,
-      transparent 0
-    ),
-    radial-gradient(rgba(92, 18, 39, 0.02) 1px, transparent 0);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+/* Deep royal wine velvet ambient backdrop */
+.royal-wine-bg {
+  background-color: #17040b;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(143, 34, 70, 0.24), transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(226, 178, 124, 0.08), transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(110, 22, 53, 0.28), transparent 55%);
 }
 
-.paper-card {
-  background: linear-gradient(180deg, #fdfcfa 0%, #f8f3ec 100%);
-  border: 1px solid rgba(92, 18, 39, 0.14);
+.luxury-card {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 12, 28, 0.72) 0%,
+    rgba(29, 6, 15, 0.88) 100%
+  );
+  border: 1px solid rgba(226, 178, 124, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+/* Classic Par Avion / Air Mail diagonal stripe border */
+.airmail-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    #8f2246 0px,
+    #8f2246 12px,
+    #faf5ee 12px,
+    #faf5ee 22px,
+    #cf965b 22px,
+    #cf965b 34px,
+    #faf5ee 34px,
+    #faf5ee 44px
+  );
+}
+
+/* Subtle gold metallic gradient for buttons & scratch foil */
+.gold-shimmer {
+  background: linear-gradient(
+    135deg,
+    #f0cfa1 0%,
+    #dfab72 48%,
+    #c6894d 100%
+  );
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 26s linear infinite;
 }

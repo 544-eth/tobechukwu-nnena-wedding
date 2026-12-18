@@ -89,44 +89,42 @@ export default function RsvpSection() {
   return (
     <section
       id="rsvp"
-      className="relative overflow-hidden border-t border-wine-800/10 py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-gold-400/15 py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="relative text-center">
-          <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-wine-700/75">
-            Apply To Attend
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        {/* Section Heading — Matches "KINDLY RESPOND" from screenshots */}
+        <div className="text-center">
+          <div className="mx-auto mb-6 h-[2px] w-20 bg-gradient-to-r from-transparent via-roseaccent to-transparent" />
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.36em] text-gold-300/85">
+            KINDLY RESPOND
           </p>
-          <h2 className="mt-2 font-editorial text-4xl tracking-[0.06em] text-wine-800 sm:text-5xl">
-            RSVP &amp; QR PASS
+          <h2 className="mt-3 font-serif text-3xl italic text-ivory-50 sm:text-4xl">
+            We request the honour of your reply
           </h2>
-          <p className="-mt-3 font-script text-3xl text-blush sm:text-4xl">
-            Celebrate With Us
-          </p>
-          <p className="mx-auto mt-4 max-w-xl font-serif text-lg italic leading-relaxed text-wine-800/85">
-            Enter your name and mobile number below to request your invitation.
-            We&apos;ll send your unique QR pass directly to your phone—once
-            scanned, you&apos;re officially confirmed on our attendee list.
+          <p className="mx-auto mt-3 max-w-lg font-serif text-base italic leading-relaxed text-ivory-200/75 sm:text-lg">
+            Enter your name and mobile number to receive your personal QR
+            wedding pass. Once scanned, you&apos;re officially confirmed on our
+            attendee list.
           </p>
         </div>
 
-        {/* Form or Issued QR Card */}
-        <div className="paper-card mt-12 rounded-2xl p-6 shadow-sm sm:p-10">
+        {/* Form or Issued QR Pass */}
+        <div className="luxury-card mt-10 rounded-3xl p-6 shadow-2xl sm:p-10">
           {!result ? (
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
-                <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 font-sans text-sm text-red-800">
+                <div className="rounded-xl border border-red-400/40 bg-red-950/60 px-4 py-3 font-sans text-sm text-red-200">
                   {error}
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="fullName"
-                    className="mb-2 flex items-center gap-1.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-wine-800"
+                    className="mb-2 flex items-center gap-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-300"
                   >
-                    <User className="h-3.5 w-3.5 text-wine-600" />
+                    <User className="h-3.5 w-3.5" />
                     Full Name *
                   </label>
                   <input
@@ -136,16 +134,16 @@ export default function RsvpSection() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Chinedu Okonkwo"
-                    className="w-full rounded-xl border border-wine-800/20 bg-white/90 px-4 py-3 font-serif text-lg text-wine-900 placeholder:text-wine-800/35 focus:border-wine-700 focus:outline-none focus:ring-2 focus:ring-wine-800/15"
+                    className="w-full rounded-xl border border-gold-400/25 bg-wine-950/75 px-4 py-3 font-serif text-lg text-ivory-50 placeholder:text-ivory-200/35 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="phone"
-                    className="mb-2 flex items-center gap-1.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-wine-800"
+                    className="mb-2 flex items-center gap-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-300"
                   >
-                    <Phone className="h-3.5 w-3.5 text-wine-600" />
+                    <Phone className="h-3.5 w-3.5" />
                     Mobile Number *
                   </label>
                   <input
@@ -155,29 +153,29 @@ export default function RsvpSection() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. +234 801 234 5678"
-                    className="w-full rounded-xl border border-wine-800/20 bg-white/90 px-4 py-3 font-serif text-lg text-wine-900 placeholder:text-wine-800/35 focus:border-wine-700 focus:outline-none focus:ring-2 focus:ring-wine-800/15"
+                    className="w-full rounded-xl border border-gold-400/25 bg-wine-950/75 px-4 py-3 font-serif text-lg text-ivory-50 placeholder:text-ivory-200/35 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
                   />
-                  <p className="mt-1.5 font-sans text-[11px] text-wine-800/60">
-                    Include country code so we can deliver your QR code via SMS
-                    or WhatsApp.
+                  <p className="mt-1.5 font-sans text-[11px] text-ivory-200/55">
+                    Include country code to receive your QR pass via SMS or
+                    WhatsApp.
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="guestsCount"
-                    className="mb-2 flex items-center gap-1.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-wine-800"
+                    className="mb-2 flex items-center gap-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-300"
                   >
-                    <Users className="h-3.5 w-3.5 text-wine-600" />
+                    <Users className="h-3.5 w-3.5" />
                     Number of Guests
                   </label>
                   <select
                     id="guestsCount"
                     value={guestsCount}
                     onChange={(e) => setGuestsCount(Number(e.target.value))}
-                    className="w-full rounded-xl border border-wine-800/20 bg-white/90 px-4 py-3 font-serif text-lg text-wine-900 focus:border-wine-700 focus:outline-none focus:ring-2 focus:ring-wine-800/15"
+                    className="w-full rounded-xl border border-gold-400/25 bg-wine-950/90 px-4 py-3 font-serif text-lg text-ivory-50 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
                   >
                     <option value={1}>1 Guest (Just Me)</option>
                     <option value={2}>2 Guests (With Plus-One)</option>
@@ -189,7 +187,7 @@ export default function RsvpSection() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-2 block font-sans text-xs font-medium uppercase tracking-[0.16em] text-wine-800"
+                    className="mb-2 block font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-300"
                   >
                     Email Address (Optional)
                   </label>
@@ -199,7 +197,7 @@ export default function RsvpSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-wine-800/20 bg-white/90 px-4 py-3 font-serif text-lg text-wine-900 placeholder:text-wine-800/35 focus:border-wine-700 focus:outline-none focus:ring-2 focus:ring-wine-800/15"
+                    className="w-full rounded-xl border border-gold-400/25 bg-wine-950/75 px-4 py-3 font-serif text-lg text-ivory-50 placeholder:text-ivory-200/35 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
                   />
                 </div>
               </div>
@@ -207,17 +205,17 @@ export default function RsvpSection() {
               <div>
                 <label
                   htmlFor="dietaryNotes"
-                  className="mb-2 block font-sans text-xs font-medium uppercase tracking-[0.16em] text-wine-800"
+                  className="mb-2 block font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-gold-300"
                 >
-                  Message for the Couple / Dietary Notes (Optional)
+                  Goodwill Note / Dietary Preference (Optional)
                 </label>
                 <textarea
                   id="dietaryNotes"
                   rows={3}
                   value={dietaryNotes}
                   onChange={(e) => setDietaryNotes(e.target.value)}
-                  placeholder="Share a warm wish or any dietary preferences..."
-                  className="w-full rounded-xl border border-wine-800/20 bg-white/90 px-4 py-3 font-serif text-lg text-wine-900 placeholder:text-wine-800/35 focus:border-wine-700 focus:outline-none focus:ring-2 focus:ring-wine-800/15"
+                  placeholder="Share a warm wish for Tobechukwu & Nnena..."
+                  className="w-full rounded-xl border border-gold-400/25 bg-wine-950/75 px-4 py-3 font-serif text-lg text-ivory-50 placeholder:text-ivory-200/35 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20"
                 />
               </div>
 
@@ -225,13 +223,13 @@ export default function RsvpSection() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-wine-800 px-8 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.2em] text-ivory-50 shadow-sm transition-all hover:bg-wine-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  className="gold-shimmer inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-9 py-4 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-wine-950 shadow-lg transition-all hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   <Send className="h-4 w-4" />
                   <span>
                     {submitting
                       ? "Generating Your QR Pass..."
-                      : "Apply & Receive QR Code"}
+                      : "Joyfully Accept & Get QR Pass"}
                   </span>
                 </button>
               </div>
@@ -239,34 +237,34 @@ export default function RsvpSection() {
           ) : (
             <div className="space-y-6">
               <div className="flex flex-col items-center text-center">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-wine-100 text-wine-800">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold-400/40 bg-gold-400/15 text-gold-300">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
-                <h3 className="mt-3 font-editorial text-2xl tracking-wide text-wine-800 sm:text-3xl">
+                <h3 className="mt-3 font-editorial text-2xl tracking-wide text-ivory-50 sm:text-3xl">
                   {result.guest.status === "pending"
                     ? "Application Received"
-                    : "Your Wedding QR Pass Is Ready"}
+                    : "Joyfully Accepted"}
                 </h3>
-                <p className="mt-2 max-w-lg font-serif text-lg italic text-wine-800/80">
+                <p className="mt-2 max-w-lg font-serif text-lg italic text-ivory-200/85">
                   {result.message}
                 </p>
               </div>
 
               {result.qrDataUrl && (
-                <div className="mx-auto max-w-md rounded-2xl border border-wine-800/20 bg-ivory-50 p-6 text-center shadow-sm">
-                  <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-wine-700/70">
+                <div className="mx-auto max-w-md rounded-2xl border border-gold-400/35 bg-wine-950/90 p-6 text-center shadow-xl">
+                  <p className="font-sans text-[10px] uppercase tracking-[0.3em] text-gold-300/85">
                     {WEDDING_CONFIG.displayNames}
                   </p>
-                  <p className="mt-1 font-serif text-xl font-medium text-wine-900">
+                  <p className="mt-1 font-editorial text-2xl text-ivory-50">
                     {result.guest.fullName}
                   </p>
-                  <p className="font-sans text-xs text-wine-800/70">
+                  <p className="font-sans text-xs text-ivory-200/70">
                     {result.guest.phone} &middot; {result.guest.guestsCount}{" "}
                     {result.guest.guestsCount === 1 ? "Guest" : "Guests"}
                   </p>
 
                   <div className="my-5 flex justify-center">
-                    <div className="rounded-2xl border border-wine-800/15 bg-ivory-100 p-3 shadow-inner">
+                    <div className="rounded-2xl border-2 border-gold-400/45 bg-ivory-100 p-3 shadow-inner">
                       <img
                         src={result.qrDataUrl}
                         alt={`Wedding QR Pass for ${result.guest.fullName}`}
@@ -275,8 +273,8 @@ export default function RsvpSection() {
                     </div>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 rounded-full bg-wine-800/10 px-4 py-1.5 font-mono text-sm font-semibold tracking-wider text-wine-900">
-                    <Sparkles className="h-3.5 w-3.5 text-wine-700" />
+                  <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/35 bg-gold-400/10 px-4 py-1.5 font-mono text-sm font-semibold tracking-wider text-gold-200">
+                    <Sparkles className="h-3.5 w-3.5 text-gold-300" />
                     <span>{result.guest.inviteCode}</span>
                   </div>
 
@@ -284,14 +282,14 @@ export default function RsvpSection() {
                     <button
                       type="button"
                       onClick={handleDownloadQr}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-wine-800 px-4 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-50 transition-colors hover:bg-wine-700"
+                      className="gold-shimmer inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-wine-950 transition-opacity hover:opacity-90"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Download QR</span>
                     </button>
                     <Link
                       href={`/pass/${result.guest.inviteCode}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-wine-800/30 px-4 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-wine-800 transition-colors hover:bg-wine-50"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/35 px-4 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-gold-200 transition-colors hover:bg-gold-400/15"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       <span>Open Pass</span>
@@ -300,7 +298,7 @@ export default function RsvpSection() {
                       href={whatsappShareHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-wine-800/30 px-4 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-wine-800 transition-colors hover:bg-wine-50"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/35 px-4 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-gold-200 transition-colors hover:bg-gold-400/15"
                     >
                       <MessageSquare className="h-3.5 w-3.5" />
                       <span>WhatsApp</span>
@@ -309,20 +307,19 @@ export default function RsvpSection() {
                 </div>
               )}
 
-              {/* SMS Delivery Preview */}
               {result.guest.smsPreview && (
-                <div className="mx-auto max-w-xl rounded-xl border border-wine-800/15 bg-white/80 p-4 text-left">
+                <div className="mx-auto max-w-xl rounded-xl border border-gold-400/20 bg-wine-950/75 p-4 text-left">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-wine-800">
+                    <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300">
                       Mobile SMS Dispatch ({result.guest.phone})
                     </span>
-                    <span className="rounded-full bg-wine-100 px-2.5 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-wine-800">
+                    <span className="rounded-full bg-gold-400/15 px-2.5 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-gold-200">
                       {result.guest.smsStatus === "sent_twilio"
                         ? "Sent via SMS"
                         : "SMS Preview Mode"}
                     </span>
                   </div>
-                  <p className="mt-2 font-sans text-xs leading-relaxed text-wine-900/80">
+                  <p className="mt-2 font-sans text-xs leading-relaxed text-ivory-200/80">
                     {result.guest.smsPreview}
                   </p>
                 </div>
@@ -339,9 +336,9 @@ export default function RsvpSection() {
                     setGuestsCount(1);
                     setDietaryNotes("");
                   }}
-                  className="font-serif text-base italic text-wine-700 underline underline-offset-4 hover:text-wine-900"
+                  className="font-sans text-[11px] uppercase tracking-[0.22em] text-gold-300/85 underline underline-offset-4 hover:text-gold-200"
                 >
-                  Register another guest
+                  Update Response / Register Another Guest
                 </button>
               </div>
             </div>
