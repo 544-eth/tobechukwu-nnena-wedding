@@ -6,6 +6,7 @@ import { Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import EntryCover from "@/components/EntryCover";
 import ScratchDateCard from "@/components/ScratchDateCard";
+import LoveGallery from "@/components/LoveGallery";
 import AirMailLetters from "@/components/AirMailLetters";
 import CountdownDials from "@/components/CountdownDials";
 import VenueDetailsSection from "@/components/VenueDetailsSection";
@@ -107,6 +108,16 @@ export default function WeddingExperience() {
           </div>
         </section>
 
+        {/* 2B. A LOVE LIKE OURS — SWIPEABLE ENGAGEMENT GALLERY */}
+        <section
+          id="gallery"
+          className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-28"
+        >
+          <ScrollReveal>
+            <LoveGallery />
+          </ScrollReveal>
+        </section>
+
         {/* 3. GOLD-FRAMED ROYAL PORTRAIT + MUSEUM PLAQUE */}
         <section
           id="portrait"
@@ -129,9 +140,9 @@ export default function WeddingExperience() {
               <div className="mx-auto max-w-xl rounded-sm border-[3px] border-gold-400/85 bg-wine-950 p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:p-3.5">
                 <div className="overflow-hidden border border-gold-300/40">
                   <img
-                    src={WEDDING_CONFIG.heroImage}
+                    src="/images/gallery/gallery-5.jpg"
                     alt={`${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName} Royal Portrait`}
-                    className="h-[440px] w-full object-cover object-[center_20%] sm:h-[560px]"
+                    className="h-[440px] w-full object-cover object-[center_18%] sm:h-[560px]"
                   />
                 </div>
               </div>
@@ -206,6 +217,36 @@ export default function WeddingExperience() {
         >
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <AirMailLetters />
+          </div>
+        </section>
+
+        {/* 5B. THE EVENING BEFORE FOREVER — SECOND GOLD-FRAMED MOMENT */}
+        <section className="overflow-x-hidden border-t border-gold-400/10 py-20 sm:py-28">
+          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <ScrollReveal>
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.36em] text-gold-300/85">
+                THE EVENING BEFORE FOREVER
+              </p>
+
+              <div className="mx-auto mt-8 max-w-xl rounded-sm border-[3px] border-gold-400/85 bg-wine-950 p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:p-3.5">
+                <div className="overflow-hidden border border-gold-300/40">
+                  <img
+                    src="/images/gallery/gallery-3.jpg"
+                    alt="Tobechukwu and Nnena — Will You Marry Me"
+                    className="h-[420px] w-full object-cover object-[center_20%] sm:h-[520px]"
+                  />
+                </div>
+              </div>
+
+              <div className="mx-auto mt-5 max-w-md border border-gold-400/35 bg-wine-900/75 px-6 py-4 text-center backdrop-blur-sm">
+                <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-300">
+                  THE PROPOSAL, FOREVER REMEMBERED
+                </p>
+                <p className="mt-1 font-serif text-sm italic text-ivory-200/80">
+                  She said yes — hand in hand toward January 16, 2027.
+                </p>
+              </div>
+            </ScrollReveal>
           </div>
         </section>
 
