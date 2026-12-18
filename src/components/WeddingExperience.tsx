@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { Clock } from "lucide-react";
+import { Clock, Volume2, VolumeX } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import EntryCover from "@/components/EntryCover";
 import ScratchDateCard from "@/components/ScratchDateCard";
@@ -24,11 +24,21 @@ import { WEDDING_CONFIG } from "@/lib/wedding-config";
 
 export default function WeddingExperience() {
   const [coverOpened, setCoverOpened] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const portraitVideoRef = useRef<HTMLVideoElement | null>(null);
   const { playing, startAudio, toggleAudio } = useAmbientWeddingAudio();
 
   function handleOpenInvitation() {
     setCoverOpened(true);
     startAudio();
+  }
+
+  function handleToggleVideoMute() {
+    const next = !videoMuted;
+    setVideoMuted(next);
+    if (portraitVideoRef.current) {
+      portraitVideoRef.current.muted = next;
+    }
   }
 
   return (
@@ -138,12 +148,30 @@ export default function WeddingExperience() {
 
             <ScrollReveal delay={0.12} className="mt-10">
               <div className="mx-auto max-w-xl rounded-sm border-[3px] border-gold-400/85 bg-wine-950 p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:p-3.5">
-                <div className="overflow-hidden border border-gold-300/40">
-                  <img
-                    src="/images/gallery/gallery-5.jpg"
-                    alt={`${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName} Royal Portrait`}
-                    className="h-[440px] w-full object-cover object-[center_18%] sm:h-[560px]"
+                <div className="relative overflow-hidden border border-gold-300/40 bg-black">
+                  <video
+                    ref={portraitVideoRef}
+                    src="/videos/royal-portrait.mp4"
+                    poster="/images/gallery/gallery-5.jpg"
+                    autoPlay
+                    loop
+                    muted={videoMuted}
+                    playsInline
+                    preload="metadata"
+                    className="h-[440px] w-full object-cover sm:h-[560px]"
                   />
+                  <button
+                    type="button"
+                    onClick={handleToggleVideoMute}
+                    aria-label={videoMuted ? "Unmute video" : "Mute video"}
+                    className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/50 bg-wine-950/80 text-gold-200 backdrop-blur-md transition-colors hover:bg-wine-900"
+                  >
+                    {videoMuted ? (
+                      <VolumeX className="h-4 w-4" />
+                    ) : (
+                      <Volume2 className="h-4 w-4" />
+                    )}
+                  </button>
                 </div>
               </div>
 
