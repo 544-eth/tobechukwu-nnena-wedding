@@ -19,12 +19,12 @@ export const WEDDING_CONFIG = {
   dressCode: "Formal / Royal Wine, Champagne Gold & Ivory",
   heroImage: "/images/couple-hero.jpg",
   courtPortrait: {
-    eyebrow: "TWO HEARTS, ONE CROWN",
-    title: "The Royal Portrait",
+    eyebrow: "SPECIAL DELIVERY",
+    title: "How He Said Will You Marry Me",
     subtitle:
-      "A celebration of grace, devotion, and two families uniting as one in Abuja.",
-    plaqueTitle: "TOBECHUKWU & NNENA, 2027",
-    plaqueCaption: "Commissioned for the joining of two houses.",
+      "Tobechukwu brought flowers to surprise Nnena—little did she know it was more than just flowers, it was something far deeper. Then Tobechukwu used a drone to fly in the ring, and ever since that moment, it has been official.",
+    plaqueTitle: "THE DELIVERY",
+    plaqueCaption: "A surprise by air — he flies, she smiles, and says yes.",
   },
   families: {
     groomFamily: "The Family of Tobechukwu",
